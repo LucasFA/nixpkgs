@@ -145,7 +145,7 @@ in
             isExecutable = true;
             replacements = {
               binPath = lib.makeBinPath [
-                pkgs.docker
+                config.virtualisation.docker.package
                 pkgs.openssl
                 pkgs.gnused
                 pkgs.yq-go
@@ -258,7 +258,7 @@ in
           volumes = [
             "${cfg.datastorePath}/:/opt/kasm/current/"
             "/var/run/docker.sock:/var/run/docker.sock"
-            "${pkgs.docker}/bin/docker:/usr/bin/docker"
+            "${config.virtualisation.docker.package}/bin/docker:/usr/bin/docker"
             "${cfg.datastorePath}/conf/nginx:/etc/nginx/conf.d"
           ];
           dependsOn = [ "kasm_manager" ];
