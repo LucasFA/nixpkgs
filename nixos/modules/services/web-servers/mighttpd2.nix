@@ -114,7 +114,7 @@ in
           ${pkgs.haskellPackages.mighttpd2}/bin/mighty \
             ${configFile} \
             ${routingFile} \
-            +RTS -N${optionalString (cfg.cores != null) "${cfg.cores}"}
+            +RTS -N${optionalString (cfg.cores != null) (toString cfg.cores)}
         '';
         Type = "simple";
         User = "mighttpd2";
