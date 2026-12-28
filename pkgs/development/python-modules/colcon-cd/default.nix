@@ -28,7 +28,7 @@ buildPythonPackage rec {
     colcon-package-information
   ];
 
-  optional-dependencies = [ colcon-argcomplete ];
+  optional-dependencies.completion = [ colcon-argcomplete ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 
