@@ -360,7 +360,7 @@ in
             extraConfig = ''
               fastcgi_split_path_info  ^(.+\.php)(/.+)$;
               fastcgi_pass  unix:${fpm.socket};
-              include ${pkgs.nginx}/conf/fastcgi.conf;
+              include ${config.services.nginx.package}/conf/fastcgi.conf;
               fastcgi_intercept_errors on;
               fastcgi_param PATH_INFO       $fastcgi_path_info;
               fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
