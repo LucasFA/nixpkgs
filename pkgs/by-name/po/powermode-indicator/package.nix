@@ -4,23 +4,26 @@
   fetchFromGitHub,
   cmake,
   pkg-config,
+  glib,
   gtkmm3,
   glibmm_2_4,
   libappindicator,
+  nix-update-script,
 }:
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "powermode-indicator";
-  version = "0-unstable-2024-07-13";
+  version = "0.2.0";
 
   src = fetchFromGitHub {
     owner = "PiyushXCoder";
     repo = "powermode-indicator";
-    rev = "0a67f63290b087f1eeff2c6c6869c2122ac78e6f";
-    hash = "sha256-qqV99s+uNYCUx/xGY3gQL38eG9siuKTRT0bA2UoN6Sk=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-/cCLrTWWHrJMq2sZoOPuR5SlXDIaT82Inse7rGK4R+A=";
   };
 
   nativeBuildInputs = [
     cmake
+    glib # for glib-compile-resources
     pkg-config
   ];
   buildInputs = [
@@ -28,6 +31,8 @@ stdenv.mkDerivation {
     gtkmm3
     glibmm_2_4
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "https://github.com/PiyushXCoder/powermode-indicator";
@@ -37,4 +42,4 @@ stdenv.mkDerivation {
     maintainers = [ lib.maintainers.aacebedo ];
     mainProgram = "powermode-indicator";
   };
-}
+})
