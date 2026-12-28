@@ -105,16 +105,20 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   postInstall = ''
     mkdir -p $out/share/icons/hicolor/64x64/apps
     magick $src/trackma/data/icon.png -resize 64x64! $out/share/icons/hicolor/64x64/apps/trackma.png
+  ''
+  + lib.optionalString (!withQT) ''
+    rm $out/bin/trackma-qt
+  ''
+  + lib.optionalString (!withGTK) ''
+    rm $out/bin/trackma-gtk
+  ''
+  + lib.optionalString (!withCurses) ''
+    rm $out/bin/trackma-curses
   '';
 
   doCheck = false;
 
   pythonImportsCheck = [ "trackma" ];
-
-  postDist =
-    lib.optional (!withQT) "rm $out/bin/trackma-qt"
-    ++ lib.optional (!withGTK) "rm $out/bin/trackma-gtk"
-    ++ lib.optional (!withCurses) "rm $out/bin/trackma-curses";
 
   passthru.updateScript = ./update.sh;
 
