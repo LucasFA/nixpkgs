@@ -19,10 +19,7 @@ in
 
       enable = lib.mkEnableOption "RethinkDB server";
 
-      #package = lib.mkOption {
-      #  default = pkgs.rethinkdb;
-      #  description = "Which RethinkDB derivation to use.";
-      #};
+      package = lib.mkPackageOption pkgs "rethinkdb" { };
 
       user = lib.mkOption {
         default = "rethinkdb";
@@ -98,14 +95,13 @@ in
     users.users.rethinkdb = lib.mkIf (cfg.user == "rethinkdb") {
       name = "rethinkdb";
       description = "RethinkDB server user";
+      group = cfg.group;
       isSystemUser = true;
     };
 
-    users.groups = lib.optionalAttrs (cfg.group == "rethinkdb") (
-      lib.singleton {
-        name = "rethinkdb";
-      }
-    );
+    users.groups = lib.mkIf (cfg.group == "rethinkdb") {
+      rethinkdb = { };
+    };
 
   };
 
