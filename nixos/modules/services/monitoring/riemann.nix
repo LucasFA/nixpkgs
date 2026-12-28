@@ -50,7 +50,7 @@ in
         '';
       };
       configFile = lib.mkOption {
-        type = lib.types.str;
+        type = with lib.types; either str path;
         description = ''
           A Riemann config file. Any files in the same directory as this file
           will be added to the classpath by Riemann.
