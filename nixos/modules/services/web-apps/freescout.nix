@@ -432,7 +432,7 @@ in
               tryFiles = "$uri $uri/ =404";
               extraConfig = ''
                 fastcgi_index index.php;
-                include ${pkgs.nginx}/conf/fastcgi_params;
+                include ${config.services.nginx.package}/conf/fastcgi_params;
                 fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
                 fastcgi_pass unix:${config.services.phpfpm.pools.${user}.socket};
                 ${optSsl}
