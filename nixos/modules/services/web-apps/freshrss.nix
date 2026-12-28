@@ -295,8 +295,8 @@ in
             # https://trac.nginx.org/nginx/ticket/321
             set $path_info $fastcgi_path_info;
             fastcgi_param PATH_INFO $path_info;
-            include ${pkgs.nginx}/conf/fastcgi_params;
-            include ${pkgs.nginx}/conf/fastcgi.conf;
+            include ${config.services.nginx.package}/conf/fastcgi_params;
+            include ${config.services.nginx.package}/conf/fastcgi.conf;
           '';
 
           locations."/" = {
