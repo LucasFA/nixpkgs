@@ -356,7 +356,11 @@ in
       dolibarr_main_force_https = forcedTLS;
       dolibarr_main_restrict_os_commands =
         {
-          "mysql" = "${pkgs.mariadb}/bin/mysqldump, ${pkgs.mariadb}/bin/mysql";
+          "mysql" =
+            let
+              pkg = if cfg.database.createLocally then config.services.mysql.package else pkgs.mariadb;
+            in
+            "${pkg}/bin/mysqldump, ${pkg}/bin/mysql";
           "postgresql" =
             let
               pkg = config.services.postgresql.package;
