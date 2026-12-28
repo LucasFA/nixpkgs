@@ -4,8 +4,6 @@
   buildPackages,
   fetchFromGitHub,
   nix-update-script,
-  replaceVars,
-  plymouth,
   pam,
   pkg-config,
   autoreconfHook,
@@ -86,13 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
     (fetchpatch {
       url = "https://src.fedoraproject.org/rpms/lightdm/raw/4cf0d2bed8d1c68970b0322ccd5dbbbb7a0b12bc/f/lightdm-1.25.1-disable_dmrc.patch";
       hash = "sha256-NpASGgEhOjxuKME2f7RM2U5JvRRdl0OF5lHnp5aKxxk=";
-    })
-
-    # Hardcode plymouth to fix transitions.
-    # For some reason it can't find `plymouth`
-    # even when it's in PATH in environment.systemPackages.
-    (replaceVars ./fix-paths.patch {
-      plymouth = "${plymouth}/bin/plymouth";
     })
   ];
 

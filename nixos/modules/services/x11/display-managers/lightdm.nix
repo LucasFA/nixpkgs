@@ -253,6 +253,9 @@ in
       "user.slice"
     ];
 
+    # lightdm runs `plymouth` to take over the screen from the boot splash.
+    systemd.services.display-manager.path = lib.optional config.boot.plymouth.enable config.boot.plymouth.package;
+
     # lightdm stops plymouth so when it fails make sure plymouth stops.
     systemd.services.display-manager.onFailure = [
       "plymouth-quit.service"
