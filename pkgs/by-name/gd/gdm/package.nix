@@ -103,12 +103,10 @@ stdenv.mkDerivation (finalAttrs: {
     })
 
     # Change hardcoded paths to nix store paths.
+    # `plymouth` is intentionally left to be looked up in PATH, the NixOS module
+    # provides it when `boot.plymouth` is enabled.
     (replaceVars ./fix-paths.patch {
-      inherit
-        coreutils
-        plymouth
-        dbus
-        ;
+      inherit coreutils dbus;
       xorgserver = xorg-server;
     })
 

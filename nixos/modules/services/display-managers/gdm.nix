@@ -325,7 +325,11 @@ in
       EnvironmentFile = "-/etc/locale.conf";
     };
 
-    systemd.services.display-manager.path = [ pkgs.gnome-session ];
+    systemd.services.display-manager.path = [
+      pkgs.gnome-session
+    ]
+    # GDM runs `plymouth` to take over the screen from the boot splash.
+    ++ lib.optional config.boot.plymouth.enable config.boot.plymouth.package;
 
     # Allow choosing an user account
     services.accounts-daemon.enable = true;
