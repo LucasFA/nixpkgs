@@ -77,14 +77,13 @@ in
 
   config = lib.mkIf cfg.enable {
 
-    users.users = lib.mkIf (cfg.user == null) [
-      {
-        name = u;
+    users.users = lib.mkIf (cfg.user == null) {
+      ${u} = {
         uid = config.ids.uids.yandexdisk;
         group = "nogroup";
         home = dir;
-      }
-    ];
+      };
+    };
 
     systemd.services.yandex-disk = {
       description = "Yandex-disk server";
