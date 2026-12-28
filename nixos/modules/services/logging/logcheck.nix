@@ -20,7 +20,7 @@ let
 
   configFile = pkgs.writeText "logcheck.conf" cfg.config;
 
-  logFiles = pkgs.writeText "logcheck.logfiles" cfg.files;
+  logFiles = pkgs.writeText "logcheck.logfiles" (lib.concatLines cfg.files);
 
   flags = "-r ${rulesDir} -c ${configFile} -L ${logFiles} -${levelFlag} -m ${cfg.mailTo}";
 
