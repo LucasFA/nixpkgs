@@ -14,6 +14,8 @@ let
     inherit (cfg) logDir dataDir;
   };
 
+  mysqlPackage = if cfg.database.createLocally then config.services.mysql.package else pkgs.mariadb;
+
   toKeyValue = lib.generators.toKeyValue {
     mkKeyValue = lib.generators.mkKeyValueDefault { } " = ";
   };
@@ -610,7 +612,7 @@ in
         configFile
       ];
       path = [
-        pkgs.mariadb
+        mysqlPackage
         pkgs.unixtools.whereis
         pkgs.gnused
       ];
@@ -625,17 +627,17 @@ in
             pkgs.writeShellScript "librenms-db-init" (
               if !isNull cfg.database.socket then
                 ''
-                  echo "ALTER USER '${cfg.database.username}'@'localhost' IDENTIFIED VIA unix_socket;" | ${pkgs.mariadb}/bin/mysql --socket='${cfg.database.socket}'
+                  echo "ALTER USER '${cfg.database.username}'@'localhost' IDENTIFIED VIA unix_socket;" | ${mysqlPackage}/bin/mysql --socket='${cfg.database.socket}'
                   ${lib.optionalString cfg.useDistributedPollers ''
-                    echo "ALTER USER '${cfg.database.username}'@'%' IDENTIFIED VIA unix_socket;" | ${pkgs.mariadb}/bin/mysql --socket='${cfg.database.socket}'
+                    echo "ALTER USER '${cfg.database.username}'@'%' IDENTIFIED VIA unix_socket;" | ${mysqlPackage}/bin/mysql --socket='${cfg.database.socket}'
                   ''}
                 ''
               else
                 ''
                   DB_PASSWORD=$(cat ${cfg.database.passwordFile} | tr -d '\n')
-                  echo "ALTER USER '${cfg.database.username}'@'localhost' IDENTIFIED BY '$DB_PASSWORD';" | ${pkgs.mariadb}/bin/mysql
+                  echo "ALTER USER '${cfg.database.username}'@'localhost' IDENTIFIED BY '$DB_PASSWORD';" | ${mysqlPackage}/bin/mysql
                   ${lib.optionalString cfg.useDistributedPollers ''
-                    echo "ALTER USER '${cfg.database.username}'@'%' IDENTIFIED BY '$DB_PASSWORD';" | ${pkgs.mariadb}/bin/mysql
+                    echo "ALTER USER '${cfg.database.username}'@'%' IDENTIFIED BY '$DB_PASSWORD';" | ${mysqlPackage}/bin/mysql
                   ''}
                 ''
             )
