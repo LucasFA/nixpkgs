@@ -334,7 +334,7 @@ in
           locations."/".tryFiles = "$uri /index.php$is_args$args";
           locations."~ ^/index.php(/|$)".extraConfig = ''
             include ${config.services.nginx.package}/conf/fastcgi_params;
-            include ${pkgs.nginx}/conf/fastcgi.conf;
+            include ${config.services.nginx.package}/conf/fastcgi.conf;
             fastcgi_split_path_info ^(.+\.php)(.+)$;
             fastcgi_pass unix:${config.services.phpfpm.pools.cloudlog.socket};
             fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
