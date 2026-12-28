@@ -115,34 +115,37 @@ python3Packages.buildPythonApplication (finalAttrs: {
     with python3Packages;
     lib.fix (self: {
 
-      all = with self; [
-        aws
-        azure
-        cloudfare
-        docker
-        fluidstack
-        gcp
-        ibm
-        kubernates
-        lambda
-        paperspace
-        ray
-        remote
-        server
-        scp
-        ssh
-        vsphere
-      ];
+      all = lib.concatLists (
+        with self;
+        [
+          aws
+          azure
+          cloudfare
+          docker
+          fluidstack
+          gcp
+          ibm
+          kubernetes
+          lambda
+          paperspace
+          ray
+          remote
+          server
+          scp
+          ssh
+          vsphere
+        ]
+      );
 
       aws = [
-        awscli
+        pkgs.awscli2
         boto3
         botocore
         colorama
       ];
 
       azure = [
-        azure-cli
+        pkgs.azure-cli
         azure-core
         azure-identity
         azure-mgmt-compute
