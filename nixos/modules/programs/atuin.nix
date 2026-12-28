@@ -135,7 +135,7 @@ in
       }
 
       (lib.mkIf (cfg.themes != { }) (
-        builtins.mapAttrs' (
+        lib.mapAttrs' (
           name: theme:
           lib.nameValuePair "atuin/themes/${name}.toml" {
             source =
