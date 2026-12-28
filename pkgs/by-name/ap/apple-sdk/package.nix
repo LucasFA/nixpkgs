@@ -24,7 +24,7 @@ in
 let
   sdkInfo =
     sdkVersions.${darwinSdkMajorVersion}
-      or (lib.throw "Unsupported SDK major version: ${darwinSdkMajorVersion}");
+      or (throw "Unsupported SDK major version: ${darwinSdkMajorVersion}");
   sdkVersion = sdkInfo.version;
 
   fetchSDK = callPackage ./common/fetch-sdk.nix { };
