@@ -92,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   checkValidArch =
     if selectedArches == [ ] then
-      lib.throw ''
+      throw ''
         No valid architecture selected! Please enable at least one of the following
           [ ice40 ecp5 nexus generic gowin ng-ultra gatemate example ]
       ''
