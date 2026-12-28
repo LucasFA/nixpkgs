@@ -146,7 +146,7 @@ in
 
     programs.captive-browser.dhcp-dns = mkOptionDefault (
       if config.networking.networkmanager.enable then
-        "${pkgs.networkmanager}/bin/nmcli dev show ${iface [ ]} | ${pkgs.gnugrep}/bin/fgrep IP4.DNS"
+        "${config.networking.networkmanager.package}/bin/nmcli dev show ${iface [ ]} | ${pkgs.gnugrep}/bin/fgrep IP4.DNS"
       else if config.networking.dhcpcd.enable then
         dhcpcdDnsCommand
       else if config.networking.useNetworkd then
