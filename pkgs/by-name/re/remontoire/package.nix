@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "remontoire";
-  version = "unstable-2022-06-19";
+  version = "1.4.4-unstable-2026-10-24";
 
   src = fetchFromGitHub {
     owner = "regolith-linux";
     repo = "remontoire";
-    rev = "68d562c78d6e0094ca744bd7161c308f583e93e";
-    hash = "sha256-Cb6tzTGZdQA9oA04DO/xLBw5F+FRj5BM2Aa62YWGmZA=";
+    rev = "43ae43349f8f305b826d1a1bb7eef9fd1581865a";
+    hash = "sha256-O+sfBEFOaCSVCe7r30jU+ZPuljkliWH1Ke1GH6d/Eb8=";
   };
 
   nativeBuildInputs = [
@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
     chmod +x build-aux/meson/postinstall.py
     patchShebangs build-aux/meson/postinstall.py
   '';
+
+  doCheck = true;
 
   meta = {
     description = "Small GTK app for presenting keybinding hints";
