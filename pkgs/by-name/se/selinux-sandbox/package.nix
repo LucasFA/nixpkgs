@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "#!/bin/bash" "#!${bash}/bin/bash" \
       --replace-fail "/usr/share/sandbox/start" "${placeholder "out"}/share/sandbox/start" \
       --replace-fail "/usr/bin/cut" "${coreutils}/bin/cut" \
-      --replace-fail "/usr/bin/Xephyr" "${xorg-server}/bin/Xepyhr" \
+      --replace-fail "/usr/bin/Xephyr" "${xorg-server}/bin/Xephyr" \
       --replace-fail "/usr/bin/Xwayland" "${xwayland}/bin/Xwayland" \
       --replace-fail "secon" "${policycoreutils}/bin/secon"
     substituteInPlace sandbox \
