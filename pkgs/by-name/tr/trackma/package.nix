@@ -7,7 +7,7 @@
   gobject-introspection,
   glib,
   gtk3,
-  qt5,
+  qt6,
   makeDesktopItem,
   copyDesktopItems,
   imagemagick,
@@ -58,18 +58,20 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     wrapGAppsHook3
     gobject-introspection
   ]
-  ++ lib.optionals withQT [ qt5.wrapQtAppsHook ];
+  ++ lib.optionals withQT [ qt6.wrapQtAppsHook ];
 
-  buildInputs = lib.optionals withGTK [
-    glib
-    gtk3
-  ];
+  buildInputs =
+    lib.optionals withGTK [
+      glib
+      gtk3
+    ]
+    ++ lib.optionals withQT [ qt6.qtbase ];
 
   propagatedBuildInputs =
     with python3.pkgs;
     (
       [ requests ]
-      ++ lib.optionals withQT [ pyqt5 ]
+      ++ lib.optionals withQT [ pyqt6 ]
       ++ lib.optionals withGTK [
         pycairo
         pygobject3
