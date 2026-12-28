@@ -25,13 +25,7 @@ buildGoModule (finalAttrs: {
     "-X main.date=unknown"
   ];
 
-  subPackage = [ "cmd/grafanactl" ];
-
-  postInstall = ''
-    rm $out/bin/cmd-reference
-    rm $out/bin/config-reference
-    rm $out/bin/env-vars-reference
-  '';
+  subPackages = [ "cmd/grafanactl" ];
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [
