@@ -213,20 +213,17 @@ buildPythonPackage rec {
     "tests/ndarray/test_reductions.py"
   ];
 
-  optional-dependencies = rec {
-    fsspec = [
-      fsspec
-      fsspec.optional-dependencies.http
-    ];
+  optional-dependencies = lib.fix (self: {
+    fsspec = [ fsspec ] ++ fsspec.optional-dependencies.http;
     hdf5 = [
       h5py
       hdf5plugin
     ];
-    images = tui ++ [
+    images = self.tui ++ [
       textual-image
       pillow
     ];
-    hires = images ++ [
+    hires = self.images ++ [
       matplotlib
     ];
     parquet = [ pyarrow ];
@@ -235,7 +232,7 @@ buildPythonPackage rec {
       textual-plotext
     ];
     zarr = [ zarr ];
-  };
+  });
 
   passthru.c-blosc2 = c-blosc2;
 
