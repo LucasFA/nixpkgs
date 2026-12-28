@@ -159,7 +159,7 @@ in
       $config['max_message_size'] =  '${cfg.maxAttachmentSize}';
       $config['plugins'] = [${lib.concatMapStringsSep "," (p: "'${p}'") cfg.plugins}];
       $config['des_key'] = file_get_contents('/var/lib/roundcube/des_key');
-      $config['mime_types'] = '${pkgs.nginx}/conf/mime.types';
+      $config['mime_types'] = '${config.services.nginx.package}/conf/mime.types';
       # Roundcube uses PHP-FPM which has `PrivateTmp = true;`
       $config['temp_dir'] = '/tmp';
       $config['enable_spellcheck'] = ${if cfg.dicts == [ ] then "false" else "true"};
