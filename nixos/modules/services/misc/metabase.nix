@@ -94,7 +94,7 @@ in
         MB_JETTY_PORT = toString cfg.listen.port;
       }
       // optionalAttrs (cfg.ssl.enable) {
-        MB_JETTY_SSL = true;
+        MB_JETTY_SSL = "true";
         MB_JETTY_SSL_PORT = toString cfg.ssl.port;
         MB_JETTY_SSL_KEYSTORE = cfg.ssl.keystore;
       };
