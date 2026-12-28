@@ -290,7 +290,7 @@ in
 
     systemd.targets.dysnomia = {
       description = "Services that are activated and deactivated by Dysnomia";
-      after = "final.target";
+      after = [ "final.target" ];
     };
   };
 }
