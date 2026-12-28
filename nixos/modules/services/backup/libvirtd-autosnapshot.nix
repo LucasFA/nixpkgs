@@ -46,7 +46,7 @@ let
       echo "Processing VM: $vmName"
 
       # Check if VM exists
-      if ! ${pkgs.libvirt}/bin/virsh dominfo "$vmName" >/dev/null 2>&1; then
+      if ! ${config.virtualisation.libvirtd.package}/bin/virsh dominfo "$vmName" >/dev/null 2>&1; then
         echo "VM '$vmName' does not exist, skipping"
         return
       fi
@@ -56,7 +56,7 @@ let
       snapshot_name="${cfg.prefix}_$(date +%Y-%m-%d_%H%M%S)"
       local snapshot_opts=""
       [[ "$snapshotType" == "external" ]] && snapshot_opts="--disk-only"
-      if ! ${pkgs.libvirt}/bin/virsh snapshot-create-as \
+      if ! ${config.virtualisation.libvirtd.package}/bin/virsh snapshot-create-as \
         "$vmName" \
         "$snapshot_name" \
         "Automatic backup snapshot" \
@@ -68,7 +68,7 @@ let
       fi
 
       # List all automatic snapshots for this VM
-      readarray -t SNAPSHOTS < <(${pkgs.libvirt}/bin/virsh snapshot-list "$vmName" --name | ${pkgs.gnugrep}/bin/grep "^${cfg.prefix}_")
+      readarray -t SNAPSHOTS < <(${config.virtualisation.libvirtd.package}/bin/virsh snapshot-list "$vmName" --name | ${pkgs.gnugrep}/bin/grep "^${cfg.prefix}_")
 
       # Count snapshots
       local snapshot_count=''${#SNAPSHOTS[@]}
@@ -82,12 +82,12 @@ let
 
           # Check if snapshot is internal or external
           local snapshot_location
-          snapshot_location=$(${pkgs.libvirt}/bin/virsh snapshot-info "$vmName" --snapshotname "$snap" | ${pkgs.gnugrep}/bin/grep "Location:" | ${pkgs.gawk}/bin/awk '{print $2}')
+          snapshot_location=$(${config.virtualisation.libvirtd.package}/bin/virsh snapshot-info "$vmName" --snapshotname "$snap" | ${pkgs.gnugrep}/bin/grep "Location:" | ${pkgs.gawk}/bin/awk '{print $2}')
 
           local delete_opts=""
           [[ "$snapshot_location" == "internal" ]] && delete_opts="--metadata"
 
-          if ! ${pkgs.libvirt}/bin/virsh snapshot-delete "$vmName" "$snap" $delete_opts; then
+          if ! ${config.virtualisation.libvirtd.package}/bin/virsh snapshot-delete "$vmName" "$snap" $delete_opts; then
             echo "Failed to remove snapshot $snap from $vmName"
             failed="$failed $vmName(cleanup)"
           fi
@@ -99,7 +99,7 @@ let
       if cfg.vms == null then
         ''
           # Process all VMs
-          ${pkgs.libvirt}/bin/virsh list --all --name | while read -r vm; do
+          ${config.virtualisation.libvirtd.package}/bin/virsh list --all --name | while read -r vm; do
             # Skip empty lines
             [ -z "$vm" ] && continue
 
