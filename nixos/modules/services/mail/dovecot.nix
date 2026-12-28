@@ -938,7 +938,7 @@ in
         (mkIf isPre24 {
           "passdb pam" = mkIf cfg.enablePAM {
             args = mkMerge (
-              optional cfg.showPAMFailure "failure_show_msg=yes" ++ singleton (lib.mkAfter [ "dovecot2" ])
+              optional cfg.showPAMFailure [ "failure_show_msg=yes" ] ++ singleton (lib.mkAfter [ "dovecot2" ])
             );
           };
 
