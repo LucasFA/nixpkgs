@@ -318,7 +318,7 @@ in
                       fastcgi_pass unix:${config.services.phpfpm.pools.rutorrent.socket};
                       fastcgi_index index.php;
 
-                      include ${pkgs.nginx}/conf/fastcgi.conf;
+                      include ${config.services.nginx.package}/conf/fastcgi.conf;
                     '';
                   };
                 };
@@ -331,7 +331,7 @@ in
       (mkIf cfg.nginx.exposeInsecureRPC2mount {
         services.nginx.virtualHosts."${cfg.hostName}".locations."/RPC2" = {
           extraConfig = ''
-            include ${pkgs.nginx}/conf/scgi_params;
+            include ${config.services.nginx.package}/conf/scgi_params;
             scgi_pass unix:${cfg.rpcSocket};
           '';
         };
