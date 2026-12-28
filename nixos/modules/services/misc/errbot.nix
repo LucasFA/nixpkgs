@@ -97,10 +97,12 @@ in
         let
           dataDir = if instanceCfg.dataDir != null then instanceCfg.dataDir else "/var/lib/errbot/${name}";
         in
-        lib.nameValuePair "${dataDir}".d {
-          group = "errbot";
-          user = "errbot";
-          mode = "0755";
+        lib.nameValuePair dataDir {
+          d = {
+            group = "errbot";
+            user = "errbot";
+            mode = "0755";
+          };
         }
       ) cfg.instances;
     };
