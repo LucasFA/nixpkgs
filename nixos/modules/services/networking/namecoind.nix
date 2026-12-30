@@ -156,6 +156,7 @@ in
 
     users.users.namecoin = {
       uid = config.ids.uids.namecoin;
+      group = "namecoin";
       description = "Namecoin daemon user";
       home = dataDir;
       createHome = true;
