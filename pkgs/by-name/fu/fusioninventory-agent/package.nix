@@ -60,6 +60,7 @@ perlPackages.buildPerlPackage rec {
   );
   propagatedBuildInputs = with perlPackages; [
     FileWhich
+    HTTPDaemon
     LWP
     NetIP
     TextTemplate
