@@ -124,6 +124,10 @@ in
       pantheon-tweaks is no longer a switchboard plugin but an independent app,
       adding the package to environment.systemPackages is sufficient.
     '')
+    (mkRemovedOptionModule [
+      "programs"
+      "soundmodem"
+    ] "The corresponding package was removed from nixpkgs.")
     (mkRemovedOptionModule [ "programs" "thefuck" ] ''
       The corresponding package was removed from nixpkgs,
       consider using `programs.pay-respects` instead.
