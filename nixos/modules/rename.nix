@@ -388,6 +388,10 @@ in
     (mkRemovedOptionModule [ "services" "replay-sorcery" ]
       "the corresponding package has been removed from nixpkgs as it is unmaintained upstream. Consider using `gpu-screen-recorder` or `obs-studio` instead."
     )
+    (mkRemovedOptionModule [
+      "services"
+      "scollector"
+    ] "scollector was part of the bosun package, which was removed from nixpkgs.")
     (mkRemovedOptionModule [ "services" "seeks" ] "")
     (mkRemovedOptionModule [
       "services"

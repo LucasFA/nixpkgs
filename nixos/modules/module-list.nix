@@ -1141,7 +1141,6 @@
   ./services/monitoring/riemann-tools.nix
   ./services/monitoring/riemann.nix
   ./services/monitoring/rustdesk-server.nix
-  ./services/monitoring/scollector.nix
   ./services/monitoring/scrutiny.nix
   ./services/monitoring/smartd.nix
   ./services/monitoring/snmpd.nix
