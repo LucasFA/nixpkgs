@@ -179,6 +179,7 @@ in
 
     users.users.kapacitor = {
       uid = config.ids.uids.kapacitor;
+      group = "kapacitor";
       description = "Kapacitor user";
       home = cfg.dataDir;
     };
