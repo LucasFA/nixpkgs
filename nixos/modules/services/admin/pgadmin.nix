@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  options,
   pkgs,
   ...
 }:
@@ -170,7 +171,13 @@ in
       wants = [ "postgresql.target" ];
 
       path = [
-        config.services.postgresql.package
+        # Has no value if PostgreSQL runs on another machine
+        (
+          if options.services.postgresql.package.isDefined then
+            config.services.postgresql.package
+          else
+            pkgs.postgresql
+        )
         pkgs.coreutils
         pkgs.bash
       ];
