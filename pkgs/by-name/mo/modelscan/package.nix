@@ -46,7 +46,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
       dill
       pytestCheckHook
     ]
-    ++ lib.concatAttrValues optional-dependencies;
+    ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   # tensorflow doesn0t support Python 3.12
   doCheck = false;
