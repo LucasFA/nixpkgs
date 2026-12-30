@@ -3,13 +3,19 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
-  pytestCheckHook,
 
   # dependencies
   gitpython,
   pytz,
   types-pytz,
   lizard,
+
+  # tests
+  gitMinimal,
+  mock,
+  psutil,
+  pytestCheckHook,
+  unzip,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -33,8 +39,30 @@ buildPythonPackage (finalAttrs: {
     lizard
   ];
 
-  # require internet access
-  doChecks = false;
+  nativeCheckInputs = [
+    gitMinimal
+    mock
+    psutil
+    pytestCheckHook
+    unzip
+  ];
+
+  preCheck = ''
+    unzip -q test-repos.zip
+  '';
+
+  disabledTests = [
+    # require internet access
+    "geerlingguy" # parameter of test_with_commits
+    "test_both_local_and_remote_urls"
+    "test_clone_repo_to"
+    "test_deleted_files"
+    "test_deletion_remotes"
+    "test_include_remotes"
+    "test_projectname_multiple_repos_remote"
+    "test_simple_remote_url"
+    "test_two_remote_urls"
+  ];
 
   pythonImportsCheck = [ "pydriller" ];
 
