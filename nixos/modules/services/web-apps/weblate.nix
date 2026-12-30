@@ -263,7 +263,7 @@ in
       };
     };
 
-    systemd.services.weblate-postgresql-setup = {
+    systemd.services.weblate-postgresql-setup = lib.mkIf cfg.configurePostgresql {
       description = "Weblate PostgreSQL setup";
       after = [ "postgresql.target" ];
       serviceConfig = {
@@ -278,12 +278,10 @@ in
 
     systemd.services.weblate-migrate = {
       description = "Weblate migration";
-      after = [
-        "weblate-postgresql-setup.service"
+      after = lib.optional cfg.configurePostgresql "weblate-postgresql-setup.service" ++ [
         "redis-weblate.service"
       ];
-      requires = [
-        "weblate-postgresql-setup.service"
+      requires = lib.optional cfg.configurePostgresql "weblate-postgresql-setup.service" ++ [
         "redis-weblate.service"
       ];
       # We want this to be active on boot, not just on socket activation
