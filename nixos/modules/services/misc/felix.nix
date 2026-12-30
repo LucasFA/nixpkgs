@@ -51,6 +51,7 @@ in
 
     users.users.osgi = {
       uid = config.ids.uids.osgi;
+      group = "osgi";
       description = "OSGi user";
       home = "/homeless-shelter";
     };
