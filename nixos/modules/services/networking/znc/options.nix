@@ -243,6 +243,11 @@ in
 
   config = mkIf cfg.useLegacyConfig {
 
+    # Not needed if the password is in the config itself
+    services.znc.confOptions.passBlock = mkIf (cfg.config.User.${cfg.confOptions.userName} ? Pass) (
+      mkOptionDefault ""
+    );
+
     services.znc.config =
       let
         c = cfg.confOptions;
