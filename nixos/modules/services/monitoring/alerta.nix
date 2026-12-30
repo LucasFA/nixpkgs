@@ -107,6 +107,7 @@ in
 
     users.users.alerta = {
       uid = config.ids.uids.alerta;
+      group = "alerta";
       description = "Alerta user";
     };
 
