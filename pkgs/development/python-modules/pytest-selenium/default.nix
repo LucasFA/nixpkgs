@@ -52,6 +52,10 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "pytest_selenium" ];
 
+  # The tests run pytest in the same process, which reloads http.cookiejar each
+  # time. Load requests only once, or it doesn't recognize its own CookieJar.
+  pytestFlags = [ "-prequests" ];
+
   disabledTests = [
     # Tests require additional setup and/or network features
     "test_driver_quit"
