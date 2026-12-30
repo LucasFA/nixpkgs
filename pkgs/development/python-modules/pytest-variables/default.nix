@@ -28,7 +28,7 @@ buildPythonPackage rec {
     hatchling
   ];
 
-  buildInput = [ pytest ];
+  buildInputs = [ pytest ];
 
   optional-dependencies = {
     hjson = [ hjson ];
