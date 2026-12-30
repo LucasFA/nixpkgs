@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     pango
   ];
 
-  cmakeFlag = [
+  cmakeFlags = [
     "-DOSHU_DEFAULT_SKIN=minimal"
   ];
 
