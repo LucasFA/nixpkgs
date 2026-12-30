@@ -158,8 +158,10 @@ in
       MAIL_PORT = cfg.emailServer.port;
       MAIL_USE_SSL = cfg.emailServer.useSSL;
       MAIL_USE_TLS = cfg.emailServer.useTLS;
-      MAIL_USERNAME = cfg.emailServer.username;
       SECURITY_EMAIL_SENDER = cfg.emailServer.sender;
+    })
+    // (lib.optionalAttrs (cfg.emailServer.enable && cfg.emailServer.username != null) {
+      MAIL_USERNAME = cfg.emailServer.username;
     });
 
     systemd.services.pgadmin = {
