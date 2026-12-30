@@ -32,6 +32,8 @@ buildPythonPackage rec {
     ./fix-inline-html.patch
   ];
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   nativeBuildInputs = [ flit-core ];
 
   propagatedBuildInputs = [
