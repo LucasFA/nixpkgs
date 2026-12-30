@@ -48,6 +48,7 @@ in
     };
     messageAnnotation = mkOption {
       type = types.str;
+      default = "description";
       description = "Annotation holding the alert message.";
     };
     openFirewall = mkOption {
@@ -107,8 +108,9 @@ in
     };
     metrics = {
       username = mkOption {
-        type = types.str;
-        description = "The username used to access your metrics.";
+        type = types.nullOr types.str;
+        default = null;
+        description = "The username used to access your metrics. If null, no authentication is needed.";
       };
       namespace = mkOption {
         type = types.str;
