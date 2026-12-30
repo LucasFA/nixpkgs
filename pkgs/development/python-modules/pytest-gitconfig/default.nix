@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ pdm-backend ];
 
-  buildInput = [ pytest ];
+  buildInputs = [ pytest ];
 
   nativeCheckInputs = [
     pkgs.gitMinimal
