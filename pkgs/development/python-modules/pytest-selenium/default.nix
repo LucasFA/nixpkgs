@@ -33,7 +33,7 @@ buildPythonPackage rec {
     hatchling
   ];
 
-  buildInput = [ pytest ];
+  buildInputs = [ pytest ];
 
   dependencies = [
     pytest-base-url
