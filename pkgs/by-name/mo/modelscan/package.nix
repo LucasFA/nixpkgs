@@ -16,6 +16,13 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     hash = "sha256-mN2X6Zbai7xm8bdr2hi9fwzIsfQtukeGcOIS32G4hA0=";
   };
 
+  postPatch = ''
+    substituteInPlace modelscan/_version.py \
+      --replace-fail '"0.0.0"' '"${finalAttrs.version}"'
+  '';
+
+  nativeBuildInputs = with python3.pkgs; [ pyprojectVersionPatchHook ];
+
   pythonRelaxDeps = [
     "rich"
     "tomlkit"
@@ -44,7 +51,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
       dill
       pytestCheckHook
     ]
-    ++ lib.concatAttrValues optional-dependencies;
+    ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   # tensorflow doesn0t support Python 3.12
   doCheck = false;
