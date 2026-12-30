@@ -127,6 +127,8 @@ in
       name = "cntlm";
       description = "cntlm system-wide daemon";
       isSystemUser = true;
+      group = "cntlm";
     };
+    users.groups.cntlm = { };
   };
 }
