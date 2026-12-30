@@ -206,7 +206,7 @@ in
         };
         script = ''
           sql="SELECT COUNT(*) FROM pg_database WHERE datname='${cfg.database.dbname}'"
-          db_exists=$(${pkgs.postgresql}/bin/psql --dbname postgres -tAc "$sql")
+          db_exists=$(${config.services.postgresql.package}/bin/psql --dbname postgres -tAc "$sql")
 
           if [ "$db_exists" == "0" ]; then
             ${lib.getExe pkgs.nominatim} import --prepare-database
@@ -215,7 +215,7 @@ in
           fi
         '';
         path = [
-          pkgs.postgresql
+          config.services.postgresql.package
         ];
         environment = {
           NOMINATIM_DATABASE_DSN = nominatimSuperUserDsn;

@@ -332,7 +332,7 @@ in
           ''
             count=0
             timeout=30
-            until ${pkgs.postgresql}/bin/pg_isready -p ${toString cfg.database.port}; do
+            until ${config.services.postgresql.package}/bin/pg_isready -p ${toString cfg.database.port}; do
               if [ $count -ge $timeout ]; then
                 echo "Timed out waiting for PostgreSQL after $timeout seconds."
                 exit 1

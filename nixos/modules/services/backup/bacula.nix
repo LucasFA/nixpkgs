@@ -734,8 +734,8 @@ in
       };
       preStart = ''
         if ! test -e "${libDir}/db-created"; then
-            ${pkgs.postgresql}/bin/createuser --no-superuser --no-createdb --no-createrole bacula
-            #${pkgs.postgresql}/bin/createdb --owner bacula bacula
+            ${config.services.postgresql.package}/bin/createuser --no-superuser --no-createdb --no-createrole bacula
+            #${config.services.postgresql.package}/bin/createdb --owner bacula bacula
 
             # populate DB
             ${pkgs.bacula}/etc/create_bacula_database postgresql
