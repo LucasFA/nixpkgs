@@ -325,8 +325,8 @@ in
             cfg.auth.oidc.issuer != "" && cfg.auth.oidc.clientID != "" && cfg.auth.oidc.clientSecretFile != null
           );
         message = ''
-          services.filesender.oidc.issuer, clientID and clientSecretFile are
-          required when services.filesender.settings.auth_sp_type = "oidc".
+          services.filesender.auth.oidc.issuer, clientID and clientSecretFile are
+          required when services.filesender.auth.backend = "oidc".
         '';
       }
     ];
