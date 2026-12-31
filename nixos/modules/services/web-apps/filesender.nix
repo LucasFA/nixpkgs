@@ -18,6 +18,8 @@ let
   logDir = "/var/log/filesender";
   stateDir = "/var/lib/filesender";
 
+  group = if config.services.nginx.enable then config.services.nginx.group else "filesender";
+
   format = pkgs.formats.php { finalVariable = "config"; };
   formatPrivate = pkgs.formats.php { };
 
@@ -332,14 +334,14 @@ in
     services.phpfpm = {
       pools.filesender = {
         user = cfg.user;
-        group = config.services.nginx.group;
+        inherit group;
         phpEnv = {
           FILESENDER_CONFIG_DIR = toString filesenderConfigDirectory;
           FILESENDER_LOG_DIR = logDir;
         };
         settings = {
-          "listen.owner" = config.services.nginx.user;
-          "listen.group" = config.services.nginx.group;
+          "listen.owner" = if config.services.nginx.enable then config.services.nginx.user else cfg.user;
+          "listen.group" = group;
         }
         // cfg.poolSettings;
       };
@@ -447,7 +449,7 @@ in
           "FILESENDER_LOG_DIR=${logDir}"
         ];
         Type = "oneshot";
-        Group = config.services.nginx.group;
+        Group = group;
         User = "filesender";
         ExecStart = "${fpm.phpPackage}/bin/php ${cfg.package}/scripts/upgrade/database.php";
       };
@@ -455,10 +457,11 @@ in
 
     users.extraUsers.filesender = lib.mkIf (cfg.user == "filesender") {
       home = stateDir;
-      group = config.services.nginx.group;
+      inherit group;
       createHome = true;
       isSystemUser = true;
     };
+    users.groups.filesender = lib.mkIf (!config.services.nginx.enable) { };
 
     systemd.tmpfiles.settings = {
       "10-filesender" =
@@ -466,7 +469,7 @@ in
           settings = {
             mode = "0750";
             user = cfg.user;
-            group = config.services.nginx.group;
+            inherit group;
           };
         in
         {
