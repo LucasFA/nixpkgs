@@ -393,7 +393,11 @@ in
       (lib.mkIf (!cfg.database.createLocally) {
         db_host = cfg.database.hostname;
         db_port = toString cfg.database.port;
-        db_password = format.lib.mkRaw "file_get_contents('${cfg.database.passwordFile}')";
+        db_password =
+          if cfg.database.passwordFile != null then
+            format.lib.mkRaw "file_get_contents('${cfg.database.passwordFile}')"
+          else
+            "."; # FileSender requires it even if the database doesn't.
       })
       (lib.mkIf (cfg.auth.backend == "oidc") {
         # Without this, the session is started only after the auth check, so a
