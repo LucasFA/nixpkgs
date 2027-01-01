@@ -66,7 +66,7 @@ in
 
     examplePort = lib.mkOption {
       type = lib.types.port;
-      default = null;
+      default = 3000;
       description = "Port the OnlyOffice example server should listen on.";
     };
 
