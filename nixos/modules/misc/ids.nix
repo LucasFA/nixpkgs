@@ -203,7 +203,7 @@ in
       #etcd = 156;# dynamically allocated as of 2021-09-03
       hbase = 158;
       opentsdb = 159;
-      scollector = 160;
+      # scollector = 160; # unused, removed 2026-12-30
       bosun = 161;
       kubernetes = 162;
       peerflix = 163;
@@ -542,7 +542,7 @@ in
       #etcd = 156; # unused
       hbase = 158;
       opentsdb = 159;
-      scollector = 160;
+      # scollector = 160; # unused, removed 2026-12-30
       bosun = 161;
       kubernetes = 162;
       #peerflix = 163; # unused
