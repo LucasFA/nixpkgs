@@ -33,7 +33,7 @@ in
       };
 
       localFilesystem = lib.mkOption {
-        description = "Local ZFS filesystem from which snapshots should be sent.  Defaults to the attribute name.";
+        description = "Local ZFS filesystem from which snapshots should be sent.";
         example = "pool/file/path";
         type = lib.types.str;
       };
