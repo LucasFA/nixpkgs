@@ -9,7 +9,7 @@ let
 
   defaultRules = pkgs.runCommand "logcheck-default-rules" { preferLocalBuild = true; } ''
     cp -prd ${pkgs.logcheck}/etc/logcheck $out
-    chmod u+w $out
+    chmod -R u+w $out
     rm -r $out/logcheck.*
   '';
 
@@ -20,7 +20,7 @@ let
 
   configFile = pkgs.writeText "logcheck.conf" cfg.config;
 
-  logFiles = pkgs.writeText "logcheck.logfiles" cfg.files;
+  logFiles = pkgs.writeText "logcheck.logfiles" (lib.concatLines cfg.files);
 
   flags = "-r ${rulesDir} -c ${configFile} -L ${logFiles} -${levelFlag} -m ${cfg.mailTo}";
 
