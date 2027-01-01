@@ -62,7 +62,7 @@ let
 
     dependencies = [ numpy ];
 
-    passthru.optional-depdendencies = {
+    optional-dependencies = {
       bokeh = [
         bokeh
         chromedriver
