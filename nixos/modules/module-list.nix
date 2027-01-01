@@ -339,7 +339,6 @@
   ./programs/slock.nix
   ./programs/sniffnet.nix
   ./programs/solaar.nix
-  ./programs/soundmodem.nix
   ./programs/ssh.nix
   ./programs/starship.nix
   ./programs/steam.nix
