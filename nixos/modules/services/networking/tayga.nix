@@ -241,9 +241,7 @@ in
             prefixLength = 32;
           }
         ];
-        routes = [
-          cfg.ipv4.pool
-        ];
+        routes = optional (cfg.ipv4.pool != null) cfg.ipv4.pool;
       };
       ipv6 = {
         addresses = [
@@ -252,9 +250,7 @@ in
             prefixLength = 128;
           }
         ];
-        routes = [
-          cfg.ipv6.pool
-        ];
+        routes = optional (cfg.ipv6.pool != null) cfg.ipv6.pool;
       };
     };
 
