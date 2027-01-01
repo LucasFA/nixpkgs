@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.enableFeature buildClient "client")
     (lib.withFeatureAs wgetSupport "wget" "${wget}/bin/wget")
   ]
-  ++ lib.optionalString gnupgSupport [
+  ++ lib.optionals gnupgSupport [
     "--with-gpgme"
     "--with-gpgme-prefix=${gpgme.dev}"
     "--with-gpg=${gnupg}"
