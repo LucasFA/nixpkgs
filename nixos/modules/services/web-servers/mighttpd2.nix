@@ -111,10 +111,10 @@ in
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
         ExecStart = ''
-          ${pkgs.haskellPackages.mighttpd2}/bin/mighty \
+          ${lib.getExe' pkgs.haskellPackages.mighttpd2 "mighty"} \
             ${configFile} \
             ${routingFile} \
-            +RTS -N${optionalString (cfg.cores != null) "${cfg.cores}"}
+            +RTS -N${optionalString (cfg.cores != null) (toString cfg.cores)}
         '';
         Type = "simple";
         User = "mighttpd2";
