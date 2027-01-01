@@ -34,7 +34,8 @@ in
       };
 
       hostname = mkOption {
-        type = types.str;
+        type = types.nullOr types.str;
+        default = null;
         description = ''
           Manually specify the hostname. Otherwise the tool will try to use the name
           returned by the OS (Call to gethostname)
@@ -42,8 +43,9 @@ in
       };
 
       ttl = mkOption {
-        type = types.int;
-        description = "The TTL for the generated record";
+        type = types.nullOr types.int;
+        default = null;
+        description = "The TTL for the generated record. If null, the tool's own default is used.";
       };
 
       environmentFile = mkOption {
