@@ -17,7 +17,7 @@ in
 buildPythonApplication (finalAttrs: {
   pname = "porting-advisor-for-graviton";
   version = "1.1.1";
-  format = "other"; # Only has a requirements.txt
+  pyproject = false; # Only has a requirements.txt
 
   src = fetchFromGitHub {
     owner = "aws";
