@@ -68,11 +68,18 @@ let
 
   setupScript =
     let
+      remoteArgs = lib.optionalString (!dbIsLocal) (
+        lib.escapeShellArgs [
+          "--host=${cfg.database.host}"
+          "--${if dbIsMySQL then "user" else "username"}=${cfg.database.user}"
+        ]
+        + " "
+      );
       dbSpecific =
         if dbIsMySQL then
           {
-            listTables = "mysql ${cfg.database.name} -Ne 'SHOW TABLES'";
-            execSql = "mysql ${cfg.database.name}";
+            listTables = "mysql ${remoteArgs}${cfg.database.name} -Ne 'SHOW TABLES'";
+            execSql = "mysql ${remoteArgs}${cfg.database.name}";
             upsertSql = ''
               BEGIN;
 
@@ -90,8 +97,8 @@ let
           }
         else
           {
-            listTables = "psql -d ${cfg.database.name} -tAc \"SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'\"";
-            execSql = "psql -d ${cfg.database.name}";
+            listTables = "psql ${remoteArgs}-d ${cfg.database.name} -tAc \"SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'\"";
+            execSql = "psql ${remoteArgs}-d ${cfg.database.name}";
             upsertSql = ''
               BEGIN;
 
@@ -243,6 +250,8 @@ in
           `EnvironmentFile` directory. Two secrets are currently available:
           `SYNC_MASTER_SECRET` and
           `SYNC_TOKENSERVER__FXA_METRICS_HASH_SECRET`.
+
+          TODO: the password of a database on another machine
         '';
       };
 
@@ -409,9 +418,16 @@ in
       requires = [ "firefox-syncserver.service" ] ++ lib.optional dbIsLocal dbService;
       after = [ "firefox-syncserver.service" ] ++ lib.optional dbIsLocal dbService;
       path =
-        if dbIsMySQL then [ config.services.mysql.package ] else [ config.services.postgresql.package ];
+        if dbIsLocal then
+          if dbIsMySQL then [ config.services.mysql.package ] else [ config.services.postgresql.package ]
+        else if dbIsMySQL then
+          [ pkgs.mariadb.client ]
+        else
+          [ pkgs.postgresql ];
       serviceConfig = {
         ExecStart = [ "${setupScript}" ];
+        # Can contain the password of the database, as `MYSQL_PWD` or `PGPASSWORD`
+        EnvironmentFile = lib.mkIf (!dbIsLocal) "${cfg.secrets}";
       }
       // lib.optionalAttrs dbIsPostgreSQL {
         # Peer authentication maps the system user to the database role of the
