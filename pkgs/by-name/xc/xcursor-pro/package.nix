@@ -16,7 +16,7 @@ let
         unknownVariants = lib.subtractLists knownVariants variants;
       in
       if (unknownVariants != [ ]) then
-        throw "Unknown variant(s): ${lib.concatStringsSep unknownVariants}"
+        throw "Unknown variant(s): ${lib.concatStringsSep ", " unknownVariants}"
       else
         variants;
 in
