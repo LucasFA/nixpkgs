@@ -137,8 +137,9 @@ in
       (lib.mkIf cfg.openFirewall {
         allowedTCPPorts = [ cfg.settings.http_port ];
       })
-      (lib.mkIf (cfg.openFirewall && cfg.settings.ssl && cfg.settings.ssl_port != null) {
-        allowedTCPPorts = [ cfg.settings.ssl_port ];
+      # myMPD uses 8443 if `ssl_port` is not set
+      (lib.mkIf (cfg.openFirewall && cfg.settings.ssl && cfg.settings.ssl_port or 8443 != null) {
+        allowedTCPPorts = [ cfg.settings.ssl_port or 8443 ];
       })
     ];
 
