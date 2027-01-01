@@ -33,8 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests = {
     # We can't run any actual tests without hardware, but we can at least check the binary.
-    run-only = runCommand "${finalAttrs.pname}-test" ''
-      ${finalAttrs}/bin/ykushcmd -h | grep YKUSHCMD
+    run-only = runCommand "${finalAttrs.pname}-test" { } ''
+      # It exits with 255 after printing its help.
+      (${finalAttrs.finalPackage}/bin/ykushcmd -h || true) | grep YKUSHCMD > $out
     '';
   };
 
