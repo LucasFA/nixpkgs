@@ -13,6 +13,10 @@ in
 {
   imports = [
     (mkRenamedOptionModule [ "services" "trickster" "origin" ] [ "services" "trickster" "origin-url" ])
+    (mkRemovedOptionModule [ "services" "trickster" "profiler-port" ] ''
+      Trickster has no option for this port since version 1.1. It serves /debug/pprof on
+      services.trickster.metrics-port.
+    '')
   ];
 
   options = {
@@ -78,14 +82,6 @@ in
         '';
       };
 
-      profiler-port = mkOption {
-        type = types.nullOr types.port;
-        default = null;
-        description = ''
-          Port that the /debug/pprof endpoint will listen on.
-        '';
-      };
-
       proxy-port = mkOption {
         type = types.port;
         default = 9090;
@@ -112,8 +108,7 @@ in
           -origin-url ${cfg.origin-url} \
           -proxy-port ${toString cfg.proxy-port} \
           ${optionalString (cfg.configFile != null) "-config ${cfg.configFile}"} \
-          ${optionalString (cfg.profiler-port != null) "-profiler-port ${cfg.profiler-port}"} \
-          ${optionalString (cfg.instance-id != null) "-instance-id ${cfg.instance-id}"}
+          ${optionalString (cfg.instance-id != null) "-instance-id ${toString cfg.instance-id}"}
         '';
         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
         Restart = "always";
