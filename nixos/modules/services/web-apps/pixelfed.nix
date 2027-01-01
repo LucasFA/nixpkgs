@@ -495,7 +495,9 @@ in
     ];
 
     # Enable NGINX to access our phpfpm-socket.
-    users.users."${config.services.nginx.user}".extraGroups = [ cfg.group ];
+    users.users."${config.services.nginx.user}" = mkIf config.services.nginx.enable {
+      extraGroups = [ cfg.group ];
+    };
     services.nginx = mkIf (cfg.nginx != null) {
       enable = true;
       virtualHosts."${cfg.domain}" = mkMerge [
