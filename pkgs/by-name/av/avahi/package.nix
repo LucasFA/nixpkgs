@@ -225,7 +225,7 @@ stdenv.mkDerivation (finalAttrs: {
     libevent
   ]
   ++ lib.optionals qt5Support [
-    qt5
+    qt5.qtbase
   ]
   ++ lib.optionals glibSupport [
     glib
@@ -239,6 +239,9 @@ stdenv.mkDerivation (finalAttrs: {
       dbus-python
     ]
   );
+
+  # Without Qt it has to stay unset, as setting it rebuilds much of Nixpkgs.
+  dontWrapQtApps = if qt5Support then true else null;
 
   configureFlags = [
     "--disable-gdbm"
