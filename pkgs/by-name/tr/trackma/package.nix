@@ -7,7 +7,7 @@
   gobject-introspection,
   glib,
   gtk3,
-  qt5,
+  qt6,
   makeDesktopItem,
   copyDesktopItems,
   imagemagick,
@@ -58,18 +58,20 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     wrapGAppsHook3
     gobject-introspection
   ]
-  ++ lib.optionals withQT [ qt5.wrapQtAppsHook ];
+  ++ lib.optionals withQT [ qt6.wrapQtAppsHook ];
 
-  buildInputs = lib.optionals withGTK [
-    glib
-    gtk3
-  ];
+  buildInputs =
+    lib.optionals withGTK [
+      glib
+      gtk3
+    ]
+    ++ lib.optionals withQT [ qt6.qtbase ];
 
   propagatedBuildInputs =
     with python3.pkgs;
     (
       [ requests ]
-      ++ lib.optionals withQT [ pyqt5 ]
+      ++ lib.optionals withQT [ pyqt6 ]
       ++ lib.optionals withGTK [
         pycairo
         pygobject3
@@ -103,16 +105,20 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   postInstall = ''
     mkdir -p $out/share/icons/hicolor/64x64/apps
     magick $src/trackma/data/icon.png -resize 64x64! $out/share/icons/hicolor/64x64/apps/trackma.png
+  ''
+  + lib.optionalString (!withQT) ''
+    rm $out/bin/trackma-qt
+  ''
+  + lib.optionalString (!withGTK) ''
+    rm $out/bin/trackma-gtk
+  ''
+  + lib.optionalString (!withCurses) ''
+    rm $out/bin/trackma-curses
   '';
 
   doCheck = false;
 
   pythonImportsCheck = [ "trackma" ];
-
-  postDist =
-    lib.optional (!withQT) "rm $out/bin/trackma-qt"
-    ++ lib.optional (!withGTK) "rm $out/bin/trackma-gtk"
-    ++ lib.optional (!withCurses) "rm $out/bin/trackma-curses";
 
   passthru.updateScript = ./update.sh;
 
