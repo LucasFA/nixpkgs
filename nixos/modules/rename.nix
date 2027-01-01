@@ -264,6 +264,10 @@ in
     )
     (mkRemovedOptionModule [
       "services"
+      "heapster"
+    ] "The corresponding package was removed from nixpkgs.")
+    (mkRemovedOptionModule [
+      "services"
       "honk"
     ] "The honk module has been removed.")
     (mkRemovedOptionModule
