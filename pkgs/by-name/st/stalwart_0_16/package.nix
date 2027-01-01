@@ -32,7 +32,7 @@ let
     python3Packages.buildPythonApplication {
       pname = "migrate_v016";
       inherit src version;
-      format = "other";
+      pyproject = false;
       dontBuild = true;
       dependencies = [
         python3Packages.urllib3
@@ -44,9 +44,6 @@ let
         cp $src/resources/scripts/migrate_v016.py $out/bin/migrate_v016
         chmod +x $out/bin/migrate_v016
         runHook postInstall
-      '';
-      postFixUp = ''
-        wrapPythonPrograms
       '';
     };
 in
