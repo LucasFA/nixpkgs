@@ -53,6 +53,11 @@ in
       gkraken was deprecated by coolercontrol and thus removed from nixpkgs.
       Consider using programs.coolercontrol instead.
     '')
+    (mkRemovedOptionModule [
+      "hardware"
+      "keyboard"
+      "teck"
+    ] "The package with its udev rules was removed from nixpkgs.")
     (mkRemovedOptionModule [ "hardware" "u2f" ] ''
       The U2F modules module was removed, as all it did was adding the
       udev rules from libu2f-host to the system. Udev gained native support
