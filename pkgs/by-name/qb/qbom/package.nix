@@ -29,12 +29,17 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   optional-dependencies = with python3.pkgs; {
     all = [
       cirq
-      pennylane
+      # pennylane is not in Nixpkgs
+      pyyaml
       qiskit
+      qiskit-aer
     ];
     cirq = [ cirq ];
-    pennylane = [ pennylane ];
-    qiskit = [ qiskit ];
+    qiskit = [
+      qiskit
+      qiskit-aer
+    ];
+    yaml = [ pyyaml ];
   };
 
   nativeCheckInputs = with python3.pkgs; [
