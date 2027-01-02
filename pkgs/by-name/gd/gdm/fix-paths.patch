@@ -13,46 +13,6 @@ index edf702ec5..3a75af430 100644
          };
          const char *override = NULL;
  
-diff --git a/daemon/gdm-manager.c b/daemon/gdm-manager.c
-index 457dcf88d..a71b89ba8 100644
---- a/daemon/gdm-manager.c
-+++ b/daemon/gdm-manager.c
-@@ -154,7 +154,7 @@ plymouth_is_running (void)
-         GError  *error;
- 
-         error = NULL;
--        res = g_spawn_command_line_sync ("plymouth --ping",
-+        res = g_spawn_command_line_sync ("@plymouth@/bin/plymouth --ping",
-                                          NULL, NULL, &status, &error);
-         if (! res) {
-                 g_debug ("Could not ping plymouth: %s", error->message);
-@@ -172,7 +172,7 @@ plymouth_prepare_for_transition (void)
-         GError  *error;
- 
-         error = NULL;
--        res = g_spawn_command_line_sync ("plymouth deactivate",
-+        res = g_spawn_command_line_sync ("@plymouth@/bin/plymouth deactivate",
-                                          NULL, NULL, NULL, &error);
-         if (! res) {
-                 g_warning ("Could not deactivate plymouth: %s", error->message);
-@@ -187,7 +187,7 @@ plymouth_quit_with_transition (void)
-         GError  *error;
- 
-         error = NULL;
--        res = g_spawn_command_line_async ("plymouth quit --retain-splash", &error);
-+        res = g_spawn_command_line_async ("@plymouth@/bin/plymouth quit --retain-splash", &error);
-         if (! res) {
-                 g_warning ("Could not quit plymouth: %s", error->message);
-                 g_error_free (error);
-@@ -203,7 +203,7 @@ plymouth_quit_without_transition (void)
-         GError  *error;
- 
-         error = NULL;
--        res = g_spawn_command_line_async ("plymouth quit", &error);
-+        res = g_spawn_command_line_async ("@plymouth@/bin/plymouth quit", &error);
-         if (! res) {
-                 g_warning ("Could not quit plymouth: %s", error->message);
-                 g_error_free (error);
 diff --git a/daemon/gdm-wayland-session.c b/daemon/gdm-wayland-session.c
 index d0404d2c1..e916c2723 100644
 --- a/daemon/gdm-wayland-session.c
